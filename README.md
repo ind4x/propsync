@@ -1,79 +1,45 @@
-# PropSync CRM - Suite Métier Immobilière & Déploiement Autonome
+# PropSync
 
-PropSync is a high-craft commercial showcase and product portal for an enterprise-grade
-real estate CRM designed for sovereign on-premise and private cloud deployment.
+Landing page and product portal for PropSync, a real estate CRM sold as a perpetual-license, self-hosted product instead of a monthly SaaS subscription. This repository contains only the showcase site, not the CRM itself. The site copy is in French; this README is in English.
 
-The platform eliminates recurring monthly SaaS subscriptions by delivering a perpetual-license,
-self-hosted solution that guarantees total client data ownership, confidential transaction records,
-and zero vendor lock-in.
+## What the product promises
 
----
+- On-premise or private cloud deployment (client VPS or bare metal) through Docker Compose recipes.
+- Matching between client criteria, budgets, and active property mandates.
+- One-click generation of lease agreements, sales mandates, and inspection records as PDFs.
+- AI features with the client's own API keys (Gemini, Groq, OpenAI).
+- Client data stays with the client, with no vendor lock-in.
 
-## Key Features
+The enterprise stack behind it is described on the page as Spring Boot 3 with PostgreSQL, an Angular 19 dashboard with Tailwind CSS, and Docker Compose.
 
-- **Sovereign On-Premise Architecture:** Direct deployment onto client VPS or private bare-metal infrastructure via pre-packaged Docker Compose recipes.
-- **Smart Real Estate Matching:** Algorithmic pairing between client acquisition criteria, budgets, and active property mandates.
-- **Automated Contract & PDF Generation:** One-click compilation of lease agreements, sales mandates, and property inspection records.
-- **Sovereign AI Integration:** Flexible native integration with modern LLM engines (Gemini, Groq, OpenAI) using the client's own API keys.
-- **Integrated Lead Routing:** Automated inquiry capture and lead routing powered by direct asynchronous FormSubmit endpoints.
+## About this site
 
----
+- `index.html` is a self-contained page: pricing tiers, lead modal, and a contact form that posts to FormSubmit (`formsubmit.co`).
+- Vanilla JavaScript and CSS (variables, Flexbox, Grid). Fonts: Plus Jakarta Sans and JetBrains Mono.
+- Logos are SVG files: `propsync-logo-dark.svg`, `propsync-logo-light.svg`, `propsync-mark.svg`.
 
-## Technical Architecture
-
-```text
-+---------------------------------------------------------------+
-|                    PropSync Public Showcase                   |
-|   index.html (Single-Page Responsive Production Portal)        |
-+---------------------------------------------------------------+
-            |                                       |
-            v                                       v
-+-------------------------------+       +-------------------------------+
-|   UI/UX Design Engineering    |       |     Direct Lead Dispatch      |
-|  - Plus Jakarta Sans + Mono   |       |  - Asynchronous FormSubmit    |
-|  - Ambient Glow Lighting      |       |  - Direct Ingestion to Mail   |
-|  - Responsive Glassmorphism   |       |  - Lead Modal Dialogs         |
-+-------------------------------+       +-------------------------------+
-                                    |
-                                    v
-+---------------------------------------------------------------+
-|               Connected Enterprise Stack (Core)               |
-|   - Backend: Spring Boot 3 / PostgreSQL (Enterprise Edition)  |
-|   - Frontend: Angular 19 Dashboard (Tailwind CSS)             |
-|   - Infrastructure: Docker Compose Multi-Service Recipe       |
-+---------------------------------------------------------------+
-```
-
----
-
-## Deployment & Local Preview
-
-### Prerequisites
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- Any lightweight HTTP server (Python `http.server`, Node.js `serve`, or Nginx)
-
-### Running Locally
-From the repository root:
+## Preview locally
 
 ```bash
-# Using Python built-in server
+git clone git@github.com:ind4x/propsync.git
+cd propsync
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080` to interact with the responsive landing page, explore pricing tiers, and test lead capture modals.
+Open `http://localhost:8080`. Any static file server works. Note that the lead form submits to a live FormSubmit endpoint.
 
----
+## Context
 
-## Technology Stack
+Built during an internship at Broker Immobilier.
 
-- **Frontend:** Semantic HTML5, Vanilla JavaScript (ES6+), Modern CSS3 (CSS Variables, Flexbox, CSS Grid)
-- **Design Typography:** Plus Jakarta Sans, JetBrains Mono
-- **Asset Formats:** Scalable Vector Graphics (SVG)
-- **Lead Transport:** FormSubmit REST API
+## License
 
----
+MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-- **Author:** Youssef Fellah ([ind4x_](https://github.com/ind4x))
-- **Enterprise:** Broker Immobilier (Internship)
+Youssef Fellah (ind4x_) - https://github.com/ind4x
+
+## Collaborators
+
+This is a solo repository with no other collaborators. Issues and pull requests are welcome.
